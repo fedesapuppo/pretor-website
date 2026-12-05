@@ -91,6 +91,33 @@
         ],
         "createdAt": "2026-09-14T06:09:21.982Z",
         "reason": "Agent, verified: the page has no em-dash; the count is the -- runs that draw the ASCII team diagram in the founder's post"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-05T15:54:48.382Z",
+        "reason": "Agent, verified: same false hit as the other pages, a file scan cannot see .wrap or clamp() padding; the footer is the shared footer markup, unchanged"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-05T15:54:48.393Z",
+        "reason": "User confirmed: the owner reverted to the main palette on 2026-09-13, cream stone and gold glows included; see DESIGN.md. 404.html reuses section--stone"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-05T15:54:48.404Z",
+        "reason": "User confirmed: the owner reverted to the main palette on 2026-09-13, cream stone and gold glows included; see DESIGN.md. 404.html reuses the shared gold focus ring"
       }
     ]
   }
