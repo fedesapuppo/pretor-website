@@ -217,20 +217,14 @@ a {
   background: var(--panel);
   border-color: var(--gold);
 }
-.reveal {
+.js-reveal .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .7s var(--ease),transform .7s var(--ease);
 }
-.reveal.is-visible {
+.js-reveal .reveal.is-visible {
   opacity: 1;
   transform: none;
-}
-@media (prefers-reduced-motion:reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 .section-head {
   max-width: 60ch;
@@ -1661,19 +1655,15 @@ body[data-astro-cid-5hce7sga]::after {
   }
 }
 /* ---- 17. Demo: staggered conversation reveal ---------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .demo__chat .demo__scroll > * {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity .55s var(--ease), transform .55s var(--ease);
-  }
-  .demo__chat.is-visible .demo__scroll > * {
-    opacity: 1;
-    transform: none;
-  }
-  .demo__chat.is-visible .demo__scroll > * {
-    transition-delay: var(--d, 0s);
-  }
+.js-reveal .demo__chat .demo__scroll > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.js-reveal .demo__chat.is-visible .demo__scroll > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0s);
 }
 /* ---- 18. Demo: Telegram authenticity ------------------------ */
 .demo__msg--in,
@@ -2466,6 +2456,7 @@ summary:focus-visible {
   font-size: var(--step--1);
   color: var(--dmuted);
   letter-spacing: .02em;
+  white-space: nowrap;
 }
 .plan__includes {
   margin: .9rem 0 0;
