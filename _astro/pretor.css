@@ -2466,6 +2466,7 @@ summary:focus-visible {
   font-size: var(--step--1);
   color: var(--dmuted);
   letter-spacing: .02em;
+  white-space: nowrap;
 }
 .plan__includes {
   margin: .9rem 0 0;
