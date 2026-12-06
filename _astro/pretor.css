@@ -517,9 +517,6 @@ a {
   font-style: normal;
   color: var(--oxblood);
 }
-.hero__lead[data-astro-cid-bbe6dxrz] {
-  margin-top: 1.6rem;
-}
 .hero__cta[data-astro-cid-bbe6dxrz] {
   display: flex;
   flex-wrap: wrap;
@@ -2240,17 +2237,6 @@ summary:focus-visible {
   font-family: var(--mono);
   font-size: var(--step--1);
   color: var(--oxblood);
-}
-/* ---- 12.1b Hero: the mobile-first line ---------------------
-   No gold rule here any more: the flow block above owns it, and
-   two bordered blocks stacked read as one broken box. --------- */
-.hero__mobile {
-  margin-top: 1.1rem;
-  max-width: 54ch;
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  line-height: 1.65;
-  color: var(--muted);
 }
 /* ---- 12.2 Pull quotes -------------------------------------- */
 .pullquote {
