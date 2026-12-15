@@ -63,7 +63,7 @@
           cuánto dura y cómo pedir que se borre.
         </p>
         <p class="legal__stamp">
-          Vigente desde el 25 de agosto de 2026 · Última actualización: 25 de agosto de 2026
+          Vigente desde el 25 de agosto de 2026 · Última actualización: 15 de diciembre de 2026
         </p>
 
         <section class="legal__block" aria-labelledby="responsable">
@@ -261,11 +261,16 @@
                 </tr>
                 <tr>
                   <th scope="row">OpenRouter (EE.&nbsp;UU.)</th>
-                  <td>Enruta cada pedido al modelo de lenguaje que corresponde.</td>
+                  <td>Enruta los pedidos a Google, y a Anthropic cuando el acceso directo no está disponible.</td>
                   <td>El texto de la consulta y los fragmentos que el agente necesita para responderla.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Anthropic y Google</th>
+                  <th scope="row">Anthropic (EE.&nbsp;UU.)</th>
+                  <td>Los modelos que razonan y redactan. Se los llama directamente y, si ese acceso falla, a través de OpenRouter.</td>
+                  <td>El texto de la consulta y los fragmentos que el agente necesita para responderla.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Google (EE.&nbsp;UU.)</th>
                   <td>Los modelos que razonan y redactan, alcanzados a través de OpenRouter.</td>
                   <td>Lo mismo que recibe OpenRouter.</td>
                 </tr>
@@ -326,10 +331,12 @@
             Sobre los modelos de lenguaje conviene ser preciso, porque es la pregunta que todo
             abogado hace primero. Lo que nosotros podemos garantizarle es
             <strong>qué se envía y a quién</strong>: la consulta y los fragmentos necesarios, a
-            través de OpenRouter, a Anthropic o a Google. Lo que esos proveedores hacen con lo que
-            reciben está en sus propias políticas, que son de ellos y no nuestras; no se lo vamos a
-            prometer en nombre de terceros. Si esa distinción le importa para un caso en particular,
-            escríbanos antes de cargarlo.
+            Anthropic directamente (o a través de OpenRouter si ese acceso falla) o a Google a
+            través de OpenRouter. Anthropic conserva lo que recibe según su política de retención
+            estándar. Lo que esos proveedores hacen con lo que reciben está en sus propias
+            políticas, que son de ellos y no nuestras; no se lo vamos a prometer en nombre de
+            terceros. Si esa distinción le importa para un caso en particular, escríbanos antes de
+            cargarlo.
           </p>
         </section>
 
