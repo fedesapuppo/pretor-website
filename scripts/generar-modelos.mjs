@@ -6,16 +6,16 @@
 // internal notes (motivo, prioridad). Only titulo, fuero, etapa and jurisdiccion reach the page.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const REGISTRO =
-  "https://app.pretor.ar/registration/new?utm_source=pretor.ar&utm_medium=catalogo&utm_campaign=modelos-339";
-
 // Display order. "nacional" and "Nacional/CABA" are one group, as in the app's own index.
 const JURISDICCIONES = [
   { id: "nacional-caba", label: "Nacional/CABA", claves: ["Nacional/CABA", "nacional"] },
   { id: "buenos-aires", label: "Provincia de Buenos Aires", claves: ["Buenos Aires"] },
   { id: "cordoba", label: "Córdoba", claves: ["Córdoba"] },
   { id: "entre-rios", label: "Entre Ríos", claves: ["Entre Ríos"] },
+  { id: "mendoza", label: "Mendoza", claves: ["Mendoza"] },
+  { id: "tucuman", label: "Tucumán", claves: ["Tucumán"] },
 ];
+const LISTA = new Intl.ListFormat("es").format(JURISDICCIONES.map((j) => j.label));
 
 const ETAPAS = {
   previa: "Etapa previa",
@@ -56,9 +56,10 @@ const modelos = tipos.flatMap((tipo) => {
 });
 
 const total = modelos.length;
+const REGISTRO = `https://app.pretor.ar/registration/new?utm_source=pretor.ar&utm_medium=catalogo&utm_campaign=modelos-${total}`;
 const fueros = [...Map.groupBy(modelos, (m) => m.fuero)].sort((a, b) => b[1].length - a[1].length);
 const titulo = `${total} modelos jurídicos gratis para abogados matriculados`;
-const descripcion = `${total} modelos de escritos para abogados matriculados, por fuero y jurisdicción: Nacional/CABA, Provincia de Buenos Aires, Córdoba y Entre Ríos. En Word o PDF, con cuenta gratis.`;
+const descripcion = `${total} modelos de escritos para abogados matriculados: ${LISTA}. En Word o PDF, con cuenta gratis.`;
 
 const datos = {
   "@context": "https://schema.org",
@@ -181,8 +182,7 @@ const html = `<!doctype html>
       <div class="wrap">
         <h1 class="display">${titulo}</h1>
         <p class="lead">
-          ${tipos.length} tipos de escrito, en versiones según la jurisdicción: Nacional/CABA, Provincia de
-          Buenos Aires, Córdoba y Entre Ríos.
+          ${tipos.length} tipos de escrito, en versiones según la jurisdicción: ${LISTA}.
         </p>
         <p class="modelos__como">
           Para descargarlos en Word o PDF, cree su cuenta gratis con email y contraseña. La matrícula

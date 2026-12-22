@@ -131,8 +131,8 @@ node scripts/generar-modelos.mjs <pretor-mastra>/corpus/modelos-pretor/catalogo.
 This repo is public, so never commit `catalogo.json` (it carries internal
 notes), an `especificacion.md` or a `revision.json`. `scripts/` is not
 deployed. When the total changes, the hero link in `index.html` that says
-"339 modelos" changes in the same pass. The app lists only modelos whose
-`revision.json` says `limpio`; on 2026-12-22 that was all 339.
+"466 modelos" changes in the same pass. The app lists only modelos whose
+`revision.json` says `limpio`; on 2026-12-22 that was all 466.
 
 ## Raffle banner
 
