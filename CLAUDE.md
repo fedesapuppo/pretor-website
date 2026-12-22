@@ -119,6 +119,27 @@ remaining count: a static page cannot count, and a stale number on a
 scarcity claim is worse than no number. The live counter is on
 `app.pretor.ar/planes`, which the line links to.
 
+## `/modelos/` is generated
+
+`modelos/index.html` is the one page with a generator. Do not edit it: change
+`scripts/generar-modelos.mjs` and run it against pretor-mastra's catalog:
+
+```bash
+node scripts/generar-modelos.mjs <pretor-mastra>/corpus/modelos-pretor/catalogo.json
+```
+
+This repo is public, so never commit `catalogo.json` (it carries internal
+notes), an `especificacion.md` or a `revision.json`. `scripts/` is not
+deployed. When the total changes, the hero link in `index.html` that says
+"339 modelos" changes in the same pass. The app lists only modelos whose
+`revision.json` says `limpio`; on 2026-12-22 that was all 339.
+
+## Raffle banner
+
+`_astro/sorteo.js` holds the two cut-off dates and hides the banner and the
+"Sorteo" links on its own. After 2026-12-24 delete it, the `.sorteo*` rules and
+the markup in `index.html` and in the generator.
+
 ## Claims about isolation are checked against code, not against memory
 
 The `#seguridad` promises, the trifecta table and the `#diferencia`
