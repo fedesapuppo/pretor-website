@@ -118,6 +118,15 @@
         ],
         "createdAt": "2026-12-05T15:54:48.404Z",
         "reason": "User confirmed: the owner reverted to the main palette on 2026-09-13, cream stone and gold glows included; see DESIGN.md. 404.html reuses the shared gold focus ring"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "modelos/index.html"
+        ],
+        "createdAt": "2026-12-22T16:14:17.549Z",
+        "reason": "Agent, verified: every hit is marble on oxblood, both DESIGN.md tokens, measured at 9.1:1; the raffle banner and the selected filter"
       }
     ]
   }

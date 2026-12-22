@@ -179,7 +179,7 @@ demo timestamps and the document icon 0.72rem. Sentence-long agent tags are in s
 ## Layout
 
 A 1180px column with `clamp()` side padding, bands of `clamp(4rem, 9vw, 8rem)`. Card grids share 1px
-gaps on a hairline ground. The nav collapses below 860px; the versus table restacks below 700px with
+gaps on a hairline ground. The nav collapses below 1140px; the versus table restacks below 700px with
 its row labels at full width. Anchors clear the sticky nav with `scroll-padding-top: 5.5rem` on `html`.
 
 ## Elevation & Depth
