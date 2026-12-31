@@ -16,6 +16,7 @@ const encargo = document.querySelector(".encargo");
 const pasos = [...document.querySelectorAll(".hero__flow-steps li")];
 const botones = pasos.map((li) => boton(li.querySelector("b")));
 let recorrido;
+let estreno;
 
 const mostrar = (paso) => {
   encargo.dataset.paso = paso + 1;
@@ -25,28 +26,31 @@ const mostrar = (paso) => {
 
 botones.forEach((b, i) =>
   b.addEventListener("click", () => {
+    estreno?.disconnect();
     clearInterval(recorrido);
     mostrar(i);
   }),
 );
 mostrar(pasos.length - 1);
 
-/* One pass when the panel comes into view, under five seconds, so it needs no pause control. */
+/* One pass when the panel comes into view, under five seconds, so it needs no pause control.
+   While the intro covers the page the pass goes back to its start. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver(
+  estreno = new IntersectionObserver(
     ([entrada]) => {
       if (!entrada.isIntersecting) return;
-      io.disconnect();
+      estreno.disconnect();
       let paso = 0;
       mostrar(paso);
       recorrido = setInterval(() => {
-        mostrar(++paso);
+        paso = document.querySelector(".prologo") ? 0 : paso + 1;
+        mostrar(paso);
         if (paso === pasos.length - 1) clearInterval(recorrido);
       }, 1400);
     },
     { threshold: 0.6 },
   );
-  io.observe(encargo);
+  estreno.observe(encargo);
 }
 
 /* ---- Demo: the two buttons answer ---------------------------- */
@@ -70,11 +74,16 @@ opciones.forEach((b, i) =>
 /* ---- Phone: the trial stays at hand between the hero and the end --- */
 const barra = document.querySelector(".barra");
 const visibles = new Set();
+// Hiding the bar under the keyboard would drop the focus, so it waits for the focus to leave.
+const ajustar = (foco) => {
+  barra.hidden = visibles.size > 0 && !barra.contains(foco);
+};
 const io = new IntersectionObserver((entradas) => {
   for (const { target, isIntersecting } of entradas)
     visibles[isIntersecting ? "add" : "delete"](target);
-  barra.hidden = visibles.size > 0;
+  ajustar(document.activeElement);
 });
+barra.addEventListener("focusout", (e) => ajustar(e.relatedTarget));
 for (const el of document.querySelectorAll(".hero, #contacto, .footer")) io.observe(el);
 
 /* ---- Menu: Escape closes it ---------------------------------- */

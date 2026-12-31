@@ -294,9 +294,10 @@ ${fueros.map(grupo).join("\n")}
           for (let i = 0, fin; i < texto.length; i = fin) {
             fin = i + 1;
             while (fin < texto.length && marcas[fin] === marcas[i]) fin++;
-            const trozo = document.createElement(marcas[i] ? "mark" : "span");
-            trozo.textContent = texto.slice(i, fin);
-            titulo.append(trozo);
+            const trozo = texto.slice(i, fin);
+            titulo.append(
+              marcas[i] ? Object.assign(document.createElement("mark"), { textContent: trozo }) : trozo,
+            );
           }
         };
 
@@ -319,6 +320,8 @@ ${fueros.map(grupo).join("\n")}
           const jurisdiccion = form.jurisdiccion.value;
           const filtros = [...palabras, fuero, jurisdiccion].join(" ").trim();
           if (filtros === anterior) return;
+          // Only the first and the last filter move the groups: the reader may have closed one.
+          const cambiaModo = !filtros !== !anterior;
           anterior = filtros;
 
           // Each option counts what it would show with the other filters as they are.
@@ -345,11 +348,11 @@ ${fueros.map(grupo).join("\n")}
                 }
               }
               fila.el.hidden = !enFila;
-              marcar(fila, palabras);
+              if (enFila) marcar(fila, palabras);
               enGrupo += enFila;
             }
             grupo.el.hidden = !enGrupo;
-            grupo.el.open = filtros ? true : i === 0;
+            if (cambiaModo) grupo.el.open = filtros ? true : i === 0;
             grupo.cantidad.textContent = enGrupo;
             visibles += enGrupo;
           });
