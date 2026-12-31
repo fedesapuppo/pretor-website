@@ -2923,6 +2923,331 @@ summary:focus-visible {
 .footer__legal {
   flex-wrap: wrap;
 }
+/* ---- 30.1 Hero: the steps and their picture ------------------ */
+/* home.js turns each step's title into a button and marks the active one. */
+.hero__flow {
+  max-width: none;
+}
+.hero__flow-steps li {
+  padding: .55rem .8rem .55rem 2.6rem;
+  border-radius: var(--radius-sm);
+}
+.hero__flow-steps {
+  gap: .2rem;
+}
+.hero__flow-steps li::before {
+  left: .6rem;
+  top: .6rem;
+}
+.hero__flow-steps li.is-active {
+  background: color-mix(in srgb, var(--oxblood) 7%, transparent);
+}
+.hero__flow-steps button {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+/* The whole step is the target. */
+.hero__flow-steps button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+}
+.hero__flow-steps button:focus-visible {
+  outline: 0;
+}
+.hero__flow-steps button:focus-visible::after {
+  outline: 2px solid var(--oxblood);
+}
+.hero__flow-steps li:hover button {
+  color: var(--oxblood);
+}
+.encargo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 15rem;
+  margin-top: 1.4rem;
+  overflow: hidden;
+  color: var(--marble);
+  background: var(--black);
+  border: 1px solid var(--dline);
+  border-radius: 16px;
+  box-shadow: 0 var(--shadow);
+}
+.encargo p {
+  margin: 0;
+}
+.encargo__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: .8rem 1.2rem;
+  font-size: var(--step--1);
+  background: var(--panel);
+  border-bottom: 1px solid var(--dline);
+}
+.encargo__bar span {
+  font-family: var(--mono);
+  color: var(--dmuted);
+}
+.encargo .demo__sys {
+  padding-inline: .7rem;
+  letter-spacing: 0;
+}
+.encargo__escena {
+  grid-area: 2 / 1;
+  display: grid;
+  gap: .9rem;
+  place-content: center;
+  justify-items: center;
+  padding: 1.2rem;
+  font-size: var(--step--1);
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+}
+.encargo[data-paso="1"] .encargo__escena--1,
+.encargo[data-paso="2"] .encargo__escena--2,
+.encargo[data-paso="3"] .encargo__escena--3,
+.encargo[data-paso="4"] .encargo__escena--4 {
+  visibility: visible;
+  opacity: 1;
+}
+.encargo__onda {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 4rem;
+}
+.encargo__onda i {
+  width: 4px;
+  height: 35%;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.encargo__onda i:nth-child(3n) {
+  height: 85%;
+}
+.encargo__onda i:nth-child(4n + 1) {
+  height: 55%;
+}
+.encargo__onda i:nth-child(5n) {
+  height: 100%;
+}
+.encargo__hoja {
+  display: grid;
+  gap: .55rem;
+  align-content: start;
+  width: 7.5rem;
+  height: 8.5rem;
+  padding: 1.1rem .9rem;
+  background: var(--stone-card);
+  border-radius: 4px;
+}
+.encargo__hoja i {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.encargo__hoja i:first-child {
+  width: 60%;
+  height: 7px;
+  margin-bottom: .3rem;
+  background: var(--oxblood);
+}
+.encargo__hoja i:last-child {
+  width: 70%;
+}
+.encargo__hoja--escrita i:not(:first-child) {
+  background: var(--ink);
+}
+@media (min-width: 900px) {
+  .hero__intro[data-astro-cid-bbe6dxrz] {
+    max-width: var(--maxw);
+  }
+  .hero__flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .encargo {
+    grid-area: 1 / 2 / span 3;
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__flow-steps li {
+    transition: background-color .3s var(--ease);
+  }
+  .encargo__escena {
+    transition: opacity .35s var(--ease);
+  }
+  .encargo[data-paso="1"] .encargo__onda i {
+    animation: encargo-onda .6s ease-in-out 2 alternate;
+  }
+  .encargo[data-paso="2"] .demo__sys {
+    animation: modelos-abre .4s var(--ease) both;
+  }
+  .encargo[data-paso="2"] .demo__sys + .demo__sys {
+    animation-delay: .4s;
+  }
+  .encargo[data-paso="4"] .encargo__hoja--escrita i {
+    transform-origin: left;
+    animation: hoja-escribe .7s var(--ease);
+  }
+}
+@keyframes encargo-onda {
+  to {
+    transform: scaleY(.4);
+  }
+}
+/* ---- 30.2 Demo: the buttons answer --------------------------- */
+.demo__meta {
+  color: var(--dmuted);
+}
+button.demo__btn,
+button.demo__btn:focus-visible {
+  border-radius: 999px;
+}
+button.demo__btn {
+  min-height: 44px;
+  font-family: inherit;
+  background: none;
+  cursor: pointer;
+}
+button.demo__btn--ok {
+  background: var(--gold);
+}
+button.demo__btn:hover,
+button.demo__btn[aria-pressed="true"] {
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 0 1px var(--gold-soft);
+}
+.demo__chat :focus-visible,
+.barra :focus-visible {
+  outline-color: var(--gold);
+}
+/* A message waits for its turn; keyboard focus does not. */
+.js-reveal .demo__chat .demo__scroll > :focus-within {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.demo__respuesta {
+  display: grid;
+  gap: .9rem;
+  justify-items: center;
+}
+.demo__respuesta .demo__msg {
+  justify-self: start;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo__respuesta > * {
+    animation: modelos-abre .4s var(--ease);
+  }
+}
+/* ---- 30.3 Plans: four equal columns -------------------------- */
+@media (min-width: 640px) {
+  .planes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Gratis has no period; its empty line keeps the four cards level. */
+  .plan__per {
+    min-height: 1.6em;
+  }
+}
+@media (min-width: 1040px) {
+  .planes__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.plan__per {
+  display: block;
+  margin-top: .4rem;
+}
+.plan__cta {
+  padding-inline: .6em;
+}
+.medida__label {
+  font-size: .75rem;
+}
+.founder__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--oxblood) 35%, transparent);
+  text-underline-offset: 5px;
+  border-bottom: 0;
+}
+.founder__links a:hover {
+  text-decoration-color: currentColor;
+}
+.nav .brand {
+  min-height: 44px;
+  margin-block: -9px;
+}
+/* Two bands of one colour read as one: a single gap between them. */
+.section--stone + .section--stone,
+.section--stone-2 + .section--stone-2 {
+  padding-top: 0;
+}
+/* ---- 30.4 Phone: the trial at hand --------------------------- */
+.barra {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  padding: .7rem var(--pad-x) calc(.7rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--black) 92%, transparent);
+  border-top: 1px solid var(--dline);
+}
+.barra .btn {
+  justify-content: center;
+  color: var(--button-ink, #16130b);
+  background: var(--gold);
+}
+.barra[hidden] {
+  display: none;
+}
+@media (min-width: 720px) {
+  .barra {
+    display: none;
+  }
+}
+@media (max-width: 719.98px) {
+  html:has(.barra) {
+    scroll-padding-bottom: 5.5rem;
+  }
+}
+/* ---- 30.5 Blog and legal pages: how much is left -------------- */
+@supports (animation-timeline: scroll()) {
+  body:has(.legal) .legal-nav::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lectura linear;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes lectura {
+  to {
+    transform: scaleX(1);
+  }
+}
 /* ---- 31. Modelos: the public catalog ------------------------- */
 /* modelos/index.html is generated by scripts/generar-modelos.mjs. */
 .hero__flow-foot a {
