@@ -156,22 +156,12 @@ const html = `<!doctype html>
     <link rel="stylesheet" href="/_astro/fonts.css" />
     <link rel="stylesheet" href="/_astro/pretor.css" />
     <noscript><style>.modelos__filtros { display: none; }</style></noscript>
-    <script src="/_astro/sorteo.js"></script>
     <script type="application/ld+json">
       ${JSON.stringify(datos, null, 2).replaceAll("\n", "\n      ")}
     </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-astro-cid-5hce7sga>Saltar al contenido</a>
-    <aside class="sorteo" aria-label="Sorteo navideño">
-      <a class="wrap sorteo__inner" href="/sorteo/">
-        <span
-          ><b>Sorteo navideño de Pretor:</b> $180.000 y $90.000 en créditos para abogados
-          matriculados. Participación hasta el 23/12/2026, 23:59.</span
-        >
-        <span class="sorteo__bases">Ver bases</span>
-      </a>
-    </aside>
     <header class="legal-nav">
       <div class="wrap legal-nav__inner">
         <a class="brand" href="/" aria-label="Pretor, inicio" data-astro-cid-dmqpwcec>
@@ -268,7 +258,6 @@ ${fueros.map(grupo).join("\n")}
         <div class="footer__base" data-astro-cid-sz7xmlte>
           <span>© 2026 Pretor</span>
           <span class="footer__legal">
-            <a class="sorteo-link" href="/sorteo/">Sorteo</a>
             <a href="/privacidad/">Privacidad</a>
             <a href="/terminos/">Términos</a>
             <a href="/blog/">Blog</a>

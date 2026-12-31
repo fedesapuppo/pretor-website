@@ -134,12 +134,6 @@ deployed. When the total changes, the hero link in `index.html` that says
 "466 modelos" changes in the same pass. The app lists only modelos whose
 `revision.json` says `limpio`; on 2026-12-22 that was all 466.
 
-## Raffle banner
-
-`_astro/sorteo.js` holds the two cut-off dates and hides the banner and the
-"Sorteo" links on its own. After 2026-12-24 delete it, the `.sorteo*` rules and
-the markup in `index.html` and in the generator.
-
 ## Claims about isolation are checked against code, not against memory
 
 The `#seguridad` promises, the trifecta table and the `#diferencia`
