@@ -2892,48 +2892,8 @@ summary:focus-visible {
   margin-top: .6rem;
   color: var(--muted);
 }
-/* ---- 30. Raffle banner --------------------------------------- */
-/* _astro/sorteo.js sets the two root classes while the dates hold. The
-   banner is in the flow above the nav, so it scrolls away and never
-   covers the menu. */
-:root:not(.sorteo-abierto) .sorteo,
-:root:not(.sorteo-vigente) .sorteo-link {
-  display: none;
-}
-.sorteo {
-  background: var(--oxblood);
-  color: var(--marble);
-  font-size: var(--step--1);
-  line-height: 1.45;
-}
-.sorteo__inner {
-  display: block;
-  padding-block: .65rem;
-}
-@media (min-width: 720px) {
-  .sorteo__inner {
-    text-align: center;
-  }
-}
-.sorteo b {
-  font-weight: 600;
-}
-.sorteo__bases {
-  margin-left: .35em;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--gold-soft);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.sorteo a:hover .sorteo__bases {
-  color: var(--marble);
-}
-.sorteo a:focus-visible {
-  outline-color: var(--gold);
-  outline-offset: -3px;
-}
-/* Ten links do not fit from 860px, where section 1 opens the nav. */
+/* ---- 30. Nav and footer with many links ---------------------- */
+/* Nine links do not fit from 860px, where section 1 opens the nav. */
 .nav__links[data-astro-cid-dmqpwcec] {
   gap: clamp(1.2rem, 1.7vw, 1.8rem);
   white-space: nowrap;
