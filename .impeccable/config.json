@@ -127,6 +127,27 @@
         ],
         "createdAt": "2026-12-22T16:14:17.549Z",
         "reason": "Agent, verified: every hit is marble on oxblood, both DESIGN.md tokens, measured at 9.1:1; the raffle banner and the selected filter"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-31T19:06:11.938Z",
+        "reason": "Agent, verified: same computed value on main; the detector sees the demo chat only since its aria-hidden came off for the two working buttons. The labels are 11.52px and the DESIGN.md floor is 11.5px"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgb(63, 22, 30)",
+        "createdAt": "2026-12-31T19:06:11.972Z",
+        "reason": "Agent, verified: same computed value on main; the detector sees the demo chat only since its aria-hidden came off for the two working buttons. It is oxblood mixed into black for the sent message"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "10px",
+        "createdAt": "2026-12-31T19:06:12.006Z",
+        "reason": "Agent, verified: same computed value on main; the detector sees the demo chat only since its aria-hidden came off for the two working buttons. It is the attached file inside a message"
       }
     ]
   }

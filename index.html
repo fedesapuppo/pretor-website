@@ -222,6 +222,32 @@
               </li>
             </ol>
             <p class="hero__flow-foot">Nada se entrega sin su aprobación.</p>
+            <!-- Decorative: draws the step that home.js marks. The list above says it in words. -->
+            <div class="encargo" data-paso="4" aria-hidden="true">
+              <p class="encargo__bar"><b>Pretor</b><span>Ilustración</span></p>
+              <div class="encargo__escena encargo__escena--1">
+                <div class="encargo__onda">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <p>Audio de la reunión, 1 hora</p>
+              </div>
+              <div class="encargo__escena encargo__escena--2">
+                <p class="demo__sys">bibliotecario → hechos del expediente ✓</p>
+                <p class="demo__sys">investigador → arts. 1716 y 1740 CCyC · SAIJ ✓</p>
+              </div>
+              <div class="encargo__escena encargo__escena--3">
+                <div class="encargo__hoja"><i></i><i></i><i></i><i></i><i></i></div>
+                <p>Modelo del fuero</p>
+              </div>
+              <div class="encargo__escena encargo__escena--4">
+                <div class="encargo__hoja encargo__hoja--escrita">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <p>Borrador para revisar y firmar</p>
+                <p class="demo__sys">Espera su aprobación</p>
+              </div>
+            </div>
           </div>
           <div class="hero__cta reveal" data-astro-cid-bbe6dxrz>
             <a class="btn btn--primary" href="https://app.pretor.ar/prueba"
@@ -839,14 +865,13 @@
           </div>
           <figure
             class="demo__chat reveal"
-            role="img"
             aria-label="Simulación de una conversación de Telegram: el titular pide una carta documento, Pretor delega en el Bibliotecario y el Investigador, devuelve un borrador con citas oficiales y espera aprobación antes de enviarlo."
           >
             <div class="demo__bar" aria-hidden="true">
               <span class="demo__avatar">P</span> <span class="demo__peer">Pretor</span>
               <span class="demo__status">en línea</span>
             </div>
-            <div class="demo__scroll" aria-hidden="true">
+            <div class="demo__scroll">
               <p class="demo__sys demo__date" style="--d: 0.15s">Hoy</p>
               <div class="demo__msg demo__msg--out" style="--d: 0.5s">
                 <p>
@@ -1902,6 +1927,11 @@
         </div>
       </div>
     </footer>
+    <!-- Phone only. home.js shows it between the hero and the contact section. -->
+    <div class="barra" hidden>
+      <a class="btn btn--primary" href="https://app.pretor.ar/prueba">Probar sin cuenta</a>
+    </div>
+    <script type="module" src="/_astro/home.js"></script>
     <script type="module" src="/_astro/pretor-intro.js"></script>
     <!--
       Cloudflare Web Analytics. Installed by hand, on purpose.
